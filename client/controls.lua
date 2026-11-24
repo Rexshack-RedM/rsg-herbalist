@@ -11,6 +11,9 @@ function IsPickupControlPressed()
     local list = Config.PickupControls
     for i = 1, #list do
         if IsDisabledControlJustPressed(0, list[i]) then
+            if Config.Debug then
+                print(('[rsg-herbalist] pickup control fired: 0x%X (Config.PickupControls entry %d)'):format(list[i], i))
+            end
             return true
         end
     end

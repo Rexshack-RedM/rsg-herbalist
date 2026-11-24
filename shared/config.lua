@@ -12,12 +12,13 @@ Config.NearbyRange = 15.0              -- radius refreshed once/sec for interact
 Config.PickupRange = 3.0               -- client-side distance within which a node can be picked
 Config.CompositeLoadTimeoutMs = 10000  -- max time to wait for a composite asset to stream in
 
--- Controls that count as "pick up" for herbs and the mystery box. The old list also
--- held 0xE30CD707, which is R (reload) in rsg-core's keybinds, plus six unlabelled
--- hashes. Add a hash back here if a controller layout needs it.
+-- Controls that count as "pick up" for herbs and the mystery box. 0xF6BB7378 is the one the
+-- game's herb prompt fires on keyboard (confirmed with Config.Debug, which logs the control that
+-- fired). R (0xE30CD707, reload) is deliberately not accepted. If a controller layout doesn't
+-- work, play with Config.Debug = true and add the hash it logs. Old alternates from the original
+-- script: 0xCEFD9220 (E), 0x41AC83D1 (Loot), 0xEB2AC491, 0xFF8109D8, 0x27D1C284, 0xBE8593AF.
 Config.PickupControls = {
-    0xCEFD9220, -- E (RSGCore.Shared.Keybinds['E'])
-    0x41AC83D1, -- INPUT_LOOT (RSGCore.Shared.Keybinds['Loot'])
+    0xF6BB7378,
 }
 
 -- Gathering
@@ -443,7 +444,7 @@ Config.FieldGuide = {
 -- Fresh herbs are deliberately not sold here.
 Config.Buyer = {
     Enabled = true,
-    Model = `u_m_m_valgunsmith_01`, -- placeholder ped; swap for any valid ped model
+    Model = `cs_exoticcollector`,   -- buyer ped; swap for any valid ped model
     SpawnDistance = 50.0,
     TargetDistance = 2.5,
     MaxUseDistance = 5.0,           -- menu closes beyond this; the server allows a little extra
@@ -453,7 +454,9 @@ Config.Buyer = {
     SaleCooldownMs = 1000,
     MaxPerSale = 100,
     UseEconomy = true,              -- rsg-economy town tax / standing modifier, when it is running
-    locations = {},
+    locations = {
+        { coords = vector4(2429.99, -1262.82, 47.17, 354.84) },
+    },
     prices = {
         tonic_healing = 5.0, tonic_stamina = 6.0, tonic_antidote = 8.0, tonic_energy = 6.0,
         herbal_tea_mint = 2.0, herbal_tea_yarrow = 3.0, herbal_tea_sage = 3.0, herbal_tea_thyme = 4.0,

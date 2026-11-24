@@ -259,13 +259,14 @@ end)
 
 RegisterNetEvent('rsg-herbalist:server:gathered', function(id)
     local src = source
+    Debug(('gather request src=%s id=%s'):format(src, tostring(id)))
     local spawn = type(id) == 'number' and spawns[id]
     if not spawn then
         Webhook.FlagSuspicious(src, 'gather_unknown_spawn', 'id=' .. tostring(id))
         return
     end
 
-    if disabledSet[id] then return end
+    if disabledSet[id] then Debug(('rejected id=%d: node disabled (no registered item)'):format(id)) return end
 
     if suppressedUntil[id] then
         Debug(('already gathered id=%d'):format(id)) -- common race when two players pick at once
@@ -279,7 +280,7 @@ RegisterNetEvent('rsg-herbalist:server:gathered', function(id)
     end
 
     local Player = RSGCore.Functions.GetPlayer(src)
-    if not Player or IsDead(Player) then return end
+    if not Player or IsDead(Player) then Debug('rejected: no player or dead') return end
 
     local ped = GetPlayerPed(src)
     if ped == 0 then return end
@@ -292,6 +293,7 @@ RegisterNetEvent('rsg-herbalist:server:gathered', function(id)
 
     local item = toItem[StripComposite(spawn.plant)]
     if not item then
+        Debug(('rejected id=%d: plant %s has no item'):format(id, spawn.plant))
         TriggerClientEvent('rsg-herbalist:client:ForceReload', src, id)
         return
     end
@@ -299,6 +301,7 @@ RegisterNetEvent('rsg-herbalist:server:gathered', function(id)
     lastGatherAt[src] = now
 
     if not CanCarry(src, item, 1) or not GiveItem(src, item, 1, 'rsg-herbalist:gather') then
+        Debug(('rejected id=%d: could not add %s'):format(id, item))
         Notify(src, locale('inventory_full_title'), locale('inventory_full_description'))
         TriggerClientEvent('rsg-herbalist:client:ForceReload', src, id)
         return

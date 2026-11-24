@@ -2,6 +2,27 @@
 
 All notable changes to rsg-herbalist. Newest first.
 
+## 3.5.4
+
+### Changed
+- Herb buyer ped model is now `cs_exoticcollector`.
+
+## 3.5.3
+
+### Added
+- Herb buyer NPC at vector4(2429.99, -1262.82, 47.17, 354.84) (`Config.Buyer.locations`).
+
+## 3.5.2
+
+### Changed
+- `Config.PickupControls` is now just `0xF6BB7378`, the control the herb prompt actually fires (found with the new debug line). The other hashes are listed in the config comment as alternates.
+
+## 3.5.1
+
+### Fixed
+- Pickup controls: the six unlabelled hashes removed in 3.3.0 are back in `Config.PickupControls` (R stays removed), in case the game's herb prompt uses one of them.
+- With `Config.Debug = true` every gather request and every server-side rejection is now logged.
+
 ## 3.5.0
 
 ### Added

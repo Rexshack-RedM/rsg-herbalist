@@ -114,6 +114,7 @@ local spawnEntries = BuildHerbSpawns()
 local suppressed = {}
 local nearbyEntries = {}
 local isGathering = false
+local lastPromptId = nil
 
 local SCOPE_RANGE_LOAD = Config.ScopeRangeLoad
 local SCOPE_RANGE_UNLOAD = Config.ScopeRangeUnload
@@ -269,6 +270,7 @@ end
 local function TryGather(entry)
     if isGathering then return end
     isGathering = true
+    Debug(('pickup pressed, gathering node id=%d plant=%s'):format(entry.id, tostring(entry.plant)))
 
     local ped = PlayerPedId()
     TaskStartScenarioInPlace(ped, 'WORLD_HUMAN_GATHER_HERBS', 0, true)
@@ -290,6 +292,7 @@ local function TryGather(entry)
         end
     end
 
+    Debug(('gather finished id=%d completed=%s suppressed=%s'):format(entry.id, tostring(completed), tostring(suppressed[entry.id])))
     if completed and not suppressed[entry.id] then
         TriggerServerEvent('rsg-herbalist:server:gathered', entry.id)
     end
@@ -305,6 +308,10 @@ CreateThread(function()
             local entry = GetClosestPickable(GetEntityCoords(ped))
             if entry then
                 sleep = 0
+                if lastPromptId ~= entry.id then
+                    lastPromptId = entry.id
+                    Debug(('node in pickup range id=%d plant=%s'):format(entry.id, tostring(entry.plant)))
+                end
                 DisplayCompositePickupThisFrame(entry.entity)
                 if IsPickupControlPressed() and not IsPedOnMount(ped) and not IsPedInAnyVehicle(ped, false)
                     and not IsPedDeadOrDying(ped, true) then

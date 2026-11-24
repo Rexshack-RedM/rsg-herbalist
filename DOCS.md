@@ -1,6 +1,6 @@
 # rsg-herbalist – Developer & Server Owner Docs
 
-Version 3.5.0 · Requires `rsg-core` (3.0.3+) and `rsg-inventory`. No ox_lib, no database tables.
+Version 3.5.4 · Requires `rsg-core` (3.0.3+) and `rsg-inventory`. No ox_lib, no database tables.
 
 ## Contents
 1. [Architecture](#architecture)
@@ -114,7 +114,7 @@ Support the Project : https://rexshack.tebex.store/
 
 ## Technical reference
 
-Generated from the source of **rsg-herbalist 3.5.0**. Names, arguments and defaults below are read straight from the code.
+Generated from the source of **rsg-herbalist 3.5.4**. Names, arguments and defaults below are read straight from the code.
 
 ### Dependencies
 
@@ -137,7 +137,7 @@ Generated from the source of **rsg-herbalist 3.5.0**. Names, arguments and defau
 | `Config.TonicQuality` | see config | tier list `{ key, level, boost, label }` |
 | `Config.Tonics[n].minLevel` | per recipe | herbalism level required to brew |
 | `Config.FieldGuide` | `Enabled = true`, `Command = 'herbguide'`, `DiscoveryXP = 10` | field guide switch, command name, first-discovery XP |
-| `Config.PickupControls` | `{0xCEFD9220, 0x41AC83D1}` | controls that count as pick up (E, Loot) |
+| `Config.PickupControls` | `{0xF6BB7378}` | controls that count as pick up (the herb prompt control; R is excluded) |
 | `Config.LockAllowAnyHeldJob` | `true` | job lock accepts any held rsg-core multi-job job |
 | `Config.AllowPushToTalkWhileOpen` | `true` | block game controls but keep push-to-talk while the crafting UI is open (`Config.PushToTalkControls`) |
 | `Config.GatherCooldownMs` | `2500` | server-side minimum time between gather attempts per player |

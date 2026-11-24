@@ -2,7 +2,7 @@
 
 A herb gathering, tonic crafting, and mystery box script for **RSG-Core** RedM servers, by RexShack.
 
-**Version 3.5.0** · No ox_lib required · Full developer/server-owner reference: [DOCS.md](DOCS.md)
+**Version 3.5.4** · No ox_lib required · Full developer/server-owner reference: [DOCS.md](DOCS.md)
 
 Players gather herbs from world-placed nodes, brew them into tonics at a mortar & pestle, and can stumble on a roaming mystery box that relocates around the map every so often. Every gather, craft, and loot roll is validated server-side, and an optional Discord webhook system can log activity (and flag likely exploiting) to your Discord.
 
@@ -103,7 +103,7 @@ All gameplay settings live in `shared/config.lua`. Webhook settings are in their
 | `Config.TonicQuality` | Quality tiers: `{ key, level, boost, label }`. Highest tier whose level is met wins. |
 | `Config.Tonics[n].minLevel` | Herbalism level needed to brew that tonic. |
 | `Config.FieldGuide` | `Enabled`, `Command` (default `herbguide`), `DiscoveryXP`. |
-| `Config.PickupControls` | Control hashes that count as "pick up" for herbs and the mystery box (default: E and Loot). |
+| `Config.PickupControls` | Control hashes that count as "pick up" for herbs and the mystery box (default: the herb prompt control, `0xF6BB7378`). |
 | `Config.LockAllowAnyHeldJob` | With the job lock on, also accept players who hold the herbalist job (rsg-core multi-job) without it being active. |
 | `Config.AllowPushToTalkWhileOpen` / `Config.PushToTalkControls` | Keep push-to-talk working while the tonic crafting UI is open (all other game controls are blocked). |
 | `Config.GatherCooldownMs` | Server-side minimum time between gather attempts, per player. |
