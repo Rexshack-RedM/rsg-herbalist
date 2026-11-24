@@ -1,9 +1,8 @@
 ----------------------------------------------------------------------------
 -- Discord webhook logging config
 --
--- Server-side only (server/webhook.lua never sends anything client-visible),
--- but declared shared/ alongside the rest of Config so it's edited in the
--- same place as everything else.
+-- Server-side only. Loaded from server_scripts so the webhook URLs are never
+-- sent to clients (it used to live in shared/, which exposed them to every player).
 --
 -- Each category below is independent: its own on/off switch and its own
 -- webhook URL, so e.g. anti-cheat alerts can go to a staff-only channel
@@ -59,6 +58,16 @@ Config.Webhook = {
         -- pickup and can be very high volume on a populated server. Give it
         -- its own low-traffic/archive channel if you turn it on.
         gather = {
+            enabled = false,
+            url = '',
+            -- Gathers are summed per player and sent as one embed every batchSeconds
+            -- (e.g. "12x Yarrow, 3x Wild Mint") instead of one message per herb.
+            -- Set to 0 to send one embed per gather.
+            batchSeconds = 60,
+        },
+
+        -- Sales to the herb buyer NPC. Off by default; one embed per sale.
+        sales = {
             enabled = false,
             url = '',
         },
